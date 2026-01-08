@@ -1,3 +1,20 @@
+# weather_forecast
+
+Simple React app showing weather forecasts.
+
+## Quick start
+
+Install dependencies and run locally:
+
+```bash
+npm install
+npm start
+```
+
+## Notes
+
+- Created from Create React App.
+- Live repo: https://github.com/Jairai123/weather_forecast
 # Getting Started with Create React App
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
