@@ -1,38 +1,56 @@
-.App {
-  text-align: center;
+/* Global layout */
+:root{
+  --bg-1: #0f172a;
+  --bg-2: #0ea5a4;
+  --card-bg: rgba(255,255,255,0.95);
+  --muted: #6b7280;
+  --accent: #06b6d4;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+*{box-sizing:border-box}
+html,body,#root{height:100%}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,'Helvetica Neue',Arial; margin:0; background: linear-gradient(180deg,var(--bg-1) 0%, #083344 50%, #042639 100%); color:#0b1220; -webkit-font-smoothing:antialiased}
+
+.app{min-height:100vh; display:flex; align-items:flex-start; padding:48px 16px}
+.container{width:100%; max-width:960px; margin:0 auto}
+
+/* Header */
+.header{margin-bottom:20px}
+.title{color:white; font-size:clamp(24px,4vw,40px); margin:0 0 8px; font-weight:700; letter-spacing:-0.02em} 
+
+/* Search */
+.search{display:flex; gap:12px; align-items:center; margin:12px 0 28px}
+.search-input{flex:1; min-width:0; padding:12px 14px; border-radius:10px; border:1px solid rgba(255,255,255,0.12); background:rgba(255,255,255,0.06); color:white; outline:none; font-size:16px}
+.search-input::placeholder{color:rgba(255,255,255,0.7)}
+.btn{padding:10px 16px; border-radius:10px; border:0; font-weight:600; cursor:pointer}
+.btn.primary{background:linear-gradient(90deg,var(--accent),#0ea5a4); color:#042639; box-shadow:0 6px 18px rgba(6,182,212,0.12)}
+.btn.primary:hover{transform:translateY(-1px)}
+
+/* Weather card */
+.weather-card{max-width:480px; margin:12px auto; background:var(--card-bg); border-radius:14px; padding:22px; box-shadow:0 10px 30px rgba(2,6,23,0.5); color:#061226}
+.card-row{display:flex; justify-content:space-between; align-items:center}
+.card-row.center{justify-content:center; gap:12px; margin-top:10px}
+.city{font-size:22px; margin:0; font-weight:700}
+.country{background:#ffd54a; color:#111; padding:4px 8px; border-radius:8px; font-weight:700; margin-left:8px; font-size:12px}
+.temp{font-size:36px; font-weight:600; color:#0f172a}
+.icon{width:72px; height:72px}
+.desc{margin:0; font-weight:600}
+
+/* Responsiveness */
+@media (max-width:600px){
+  .container{padding:0 8px}
+  .weather-card{width:100%; padding:18px}
+  .temp{font-size:28px}
+  .icon{width:56px;height:56px}
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
+/* Small utility */
+.shadow-soft{box-shadow:0 6px 20px rgba(2,6,23,0.2)}
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
-}
+/* Details panel */
+.details{display:flex; gap:12px; margin-top:16px; background:linear-gradient(180deg, rgba(6,182,212,0.06), rgba(255,255,255,0.02)); padding:12px; border-radius:10px; align-items:center; justify-content:space-between}
+.detail-item{flex:1; text-align:center; padding:8px}
+.detail-item .label{font-size:12px; color:var(--muted); font-weight:700}
+.detail-item .value{font-size:18px; font-weight:800; color:#042639; margin-top:6px}
 
-.App-link {
-  color: #61dafb;
-}
-
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
+.placeholder{padding:28px; text-align:center; color:rgba(2,6,23,0.45); font-weight:600}
